@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>財金碩士論文方向測驗</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e17;
+  --card: #111827;
+  --card-hover: #1a2332;
+  --gold: #d4a853;
+  --gold-light: #f0d68a;
+  --gold-dim: rgba(212, 168, 83, 0.15);
+  --text: #e8e0d4;
+  --text-dim: #8b8578;
+  --accent-green: #4ade80;
+  --accent-blue: #60a5fa;
+  --accent-purple: #a78bfa;
+  --accent-rose: #fb7185;
+  --accent-amber: #fbbf24;
+  --accent-cyan: #22d3ee;
+  --radius: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans TC', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(212, 168, 83, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(96, 165, 250, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(167, 139, 250, 0.03) 0%, transparent 50%);
+  z-index: 0;
+  animation: ambientShift 20s ease-in-out infinite alternate;
+}
+
+@keyframes ambientShift {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-2%, -1%) rotate(2deg); }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+/* ===== INTRO ===== */
+.intro {
+  text-align: center;
+  padding-top: 10vh;
+  animation: fadeUp 0.8s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-icon {
+  font-size: 48px;
+  margin-bottom: 24px;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.intro p {
+  font-size: 1rem;
+  color: var(--text-dim);
+  line-height: 1.8;
+  max-width: 480px;
+  margin: 0 auto 12px;
+  font-weight: 300;
+}
+
+.intro .hint {
+  font-size: 0.82rem;
+  color: rgba(212, 168, 83, 0.6);
+  margin-bottom: 36px;
+}
+
+.start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--gold), #c49340);
+  color: var(--bg);
+  border: none;
+  padding: 16px 40px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: 'Noto Sans TC', sans-serif;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 24px rgba(212, 168, 83, 0.3);
+}
+
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(212, 168, 83, 0.45);
+}
+
+/* ===== QUIZ ===== */
+.quiz { display: none; }
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 4px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.question-counter {
+  font-size: 0.8rem;
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.question-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  color: var(--text);
+  min-height: 70px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--text);
+  padding: 18px 22px;
+  font-size: 0.95rem;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-weight: 400;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  line-height: 1.5;
+}
+
+.option-btn:hover {
+  background: var(--card-hover);
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+
+.option-btn .opt-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  width: 36px;
+  text-align: center;
+}
+
+.option-btn.selected {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+}
+
+/* ===== RESULT ===== */
+.result { display: none; }
+
+.result-header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeUp 0.6s ease-out;
+}
+
+.result-header .emoji {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.result-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.result-header .subtitle {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+.result-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.result-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 28px;
+  animation: fadeUp 0.5s ease-out backwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 4px 0 0 4px;
+}
+
+.result-card:nth-child(1) { animation-delay: 0.1s; }
+.result-card:nth-child(1)::before { background: var(--accent-green); }
+.result-card:nth-child(2) { animation-delay: 0.25s; }
+.result-card:nth-child(2)::before { background: var(--accent-blue); }
+.result-card:nth-child(3) { animation-delay: 0.4s; }
+.result-card:nth-child(3)::before { background: var(--accent-purple); }
+
+.result-card .rank {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.result-card:nth-child(1) .rank { background: rgba(74,222,128,0.12); color: var(--accent-green); }
+.result-card:nth-child(2) .rank { background: rgba(96,165,250,0.12); color: var(--accent-blue); }
+.result-card:nth-child(3) .rank { background: rgba(167,139,250,0.12); color: var(--accent-purple); }
+
+.result-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.result-card .desc {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+
+.card-section {
+  margin-bottom: 16px;
+}
+
+.card-section:last-child { margin-bottom: 0; }
+
+.card-section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-tag {
+  font-size: 0.75rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 5px 12px;
+  border-radius: 20px;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.career-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.career-icon {
+  font-size: 1.1rem;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.career-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.career-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.career-where {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-weight: 300;
+}
+
+.tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-chip {
+  font-size: 0.73rem;
+  background: rgba(212,168,83,0.08);
+  border: 1px solid rgba(212,168,83,0.15);
+  color: var(--gold);
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.score-bar-container { margin-top: 16px; }
+
+.score-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.result-card:nth-child(1) .score-bar-fill { background: var(--accent-green); }
+.result-card:nth-child(2) .score-bar-fill { background: var(--accent-blue); }
+.result-card:nth-child(3) .score-bar-fill { background: var(--accent-purple); }
+
+.score-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 6px;
+}
+
+.tip-box {
+  background: var(--gold-dim);
+  border: 1px solid rgba(212,168,83,0.2);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.5s ease-out 0.55s backwards;
+}
+
+.tip-box-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tip-box p {
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  line-height: 1.75;
+}
+
+.restart-btn {
+  display: block;
+  margin: 0 auto;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 14px 36px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: 'Noto Sans TC', sans-serif;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.restart-btn:hover {
+  background: var(--gold-dim);
+  transform: translateY(-2px);
+}
+
+.fade-in {
+  animation: fadeUp 0.4s ease-out forwards;
+}
+
+@media (max-width: 600px) {
+  .intro h1 { font-size: 1.8rem; }
+  .question-text { font-size: 1.1rem; }
+  .container { padding: 24px 16px 40px; }
+  .intro { padding-top: 6vh; }
+  .result-card { padding: 22px 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- INTRO -->
+  <div class="intro" id="intro">
+    <div class="intro-icon">🎓</div>
+    <h1>找到你的<br>財金論文方向</h1>
+    <p>透過 10 道情境題，分析你的思維模式與研究性格，推薦最適合你的碩士論文方向、具體題目，以及未來對接的職涯路徑。</p>
+    <p class="hint">沒有標準答案，選最直覺的就好</p>
+    <button class="start-btn" onclick="startQuiz()">開始測驗 →</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz" id="quiz">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="question-counter" id="counter"></div>
+    <div class="question-text" id="questionText"></div>
+    <div class="options" id="options"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result" id="result">
+    <div class="result-header">
+      <span class="emoji" id="resultEmoji"></span>
+      <h2 id="resultTitle"></h2>
+      <p class="subtitle">根據你的回答，以下是最適合你的研究方向與職涯路徑</p>
+    </div>
+    <div class="result-cards" id="resultCards"></div>
+    <div class="tip-box">
+      <div class="tip-box-title">💡 選題小提醒</div>
+      <p>測驗結果只是起點！建議先看指導教授的專長和手上的資料庫，從交集處找題目。碩論最重要的是「做得完」，選一個明確的 research question，用合理的方法扎實做完，比追求題目炫酷更重要。</p>
+    </div>
+    <button class="restart-btn" onclick="restart()">🔄 重新測驗</button>
+  </div>
+</div>
+
+<script>
+const categories = {
+  quant: {
+    name: "量化金融與風險管理",
+    emoji: "📊",
+    desc: "你的思考方式偏向系統化與邏輯推導，喜歡用精確的數學工具描述金融現象。你適合做需要嚴謹數理基礎的研究，把抽象的市場風險轉化為可量化的模型。",
+    topics: ["選擇權定價模型改良", "VaR / CVaR 風險值估計", "因子投資策略回測", "波動率微笑建模", "殖利率曲線預測"],
+    careers: [
+      { icon: "🏦", title: "量化研究員 Quant Researcher", where: "投信投顧、自營部、避險基金" },
+      { icon: "⚖️", title: "風險管理師", where: "銀行風控部門、壽險公司" },
+      { icon: "📐", title: "金融工程師", where: "衍生品交易室、結構型商品部" },
+      { icon: "🎓", title: "繼續攻讀博士", where: "財務工程、數理金融方向" }
+    ],
+    tools: ["Python", "MATLAB", "Stata", "Bloomberg", "QuantLib"]
+  },
+  ml: {
+    name: "AI／機器學習 × 金融",
+    emoji: "🤖",
+    desc: "你喜歡動手實作，對新技術充滿好奇，習慣用數據和演算法解決問題。你適合把前沿的 AI 技術落地到金融場景，讓機器去發現人眼看不到的模式。",
+    topics: ["LSTM / Transformer 股價預測", "ML 信用評分模型", "NLP 財報情緒分析", "GNN 詐欺偵測網路", "強化學習自動交易"],
+    careers: [
+      { icon: "🤖", title: "AI / ML 工程師", where: "金融科技公司、科技業金融部門" },
+      { icon: "📊", title: "資料科學家", where: "銀行數位部門、投信量化團隊" },
+      { icon: "🔍", title: "反詐欺 / 反洗錢分析師", where: "銀行法遵部門、Fintech" },
+      { icon: "💼", title: "演算法交易開發", where: "自營商、避險基金、交易科技公司" }
+    ],
+    tools: ["Python", "PyTorch", "scikit-learn", "TEJ", "HuggingFace"]
+  },
+  behavioral: {
+    name: "行為財務學",
+    emoji: "🧠",
+    desc: "你對「人為什麼這樣做」的問題特別敏感，喜歡觀察現象背後的心理機制。你適合研究投資人的非理性行為，用數據驗證那些市場上反覆出現的人性弱點。",
+    topics: ["散戶處分效果實證", "過度交易與過度自信", "媒體注意力與股價反應", "投資人情緒指標建構", "從眾行為與泡沫形成"],
+    careers: [
+      { icon: "🏛️", title: "市場研究 / 策略分析師", where: "券商研究部、投信策略團隊" },
+      { icon: "📋", title: "金融監理研究", where: "金管會、證交所、櫃買中心" },
+      { icon: "🎓", title: "學術研究 / 博士", where: "財務系、經濟系教職研究" },
+      { icon: "📈", title: "投資顧問", where: "財富管理、家族辦公室" }
+    ],
+    tools: ["Stata", "R", "TEJ", "CRSP", "事件研究法"]
+  },
+  corp: {
+    name: "公司金融與治理",
+    emoji: "🏢",
+    desc: "你關注「企業為什麼做這個決策」，喜歡拆解公司的策略與權力結構。你適合研究公司內部的治理問題和重大財務決策，這些都是台灣市場很有特色的研究素材。",
+    topics: ["家族企業經營績效", "CEO 薪酬與公司價值", "併購溢價與綜效分析", "股利政策與訊號理論", "獨立董事的監督效果"],
+    careers: [
+      { icon: "💼", title: "投資銀行分析師 IBD", where: "外商券商、本土券商承銷部" },
+      { icon: "🔎", title: "股票研究員", where: "投信投顧研究部、買方法人" },
+      { icon: "📊", title: "企業策略顧問", where: "McKinsey、BCG、四大會計師事務所" },
+      { icon: "🏦", title: "企業金融 / 授信", where: "商業銀行、開發金控" }
+    ],
+    tools: ["TEJ", "Stata", "Bloomberg", "財報資料庫", "公開資訊觀測站"]
+  },
+  esg: {
+    name: "ESG 與永續金融",
+    emoji: "🌱",
+    desc: "你在意事情的意義，不只看報酬率，也想知道金融能不能讓世界變好。你適合研究永續議題如何影響企業價值與投資決策——這是近年最受關注、資料也越來越充足的領域。",
+    topics: ["ESG 評分與股價表現", "綠色債券定價溢酬", "碳權交易效率分析", "永續基金績效歸因", "氣候風險對銀行授信的影響"],
+    careers: [
+      { icon: "🌍", title: "ESG 研究 / 分析師", where: "投信永續投資團隊、ESG 評級機構" },
+      { icon: "📋", title: "永續報告書顧問", where: "四大會計師事務所、ESG 顧問公司" },
+      { icon: "🏛️", title: "綠色金融政策研究", where: "金管會、央行、環境部" },
+      { icon: "🏦", title: "責任投資經理", where: "壽險資產管理、主權基金" }
+    ],
+    tools: ["TEJ", "Bloomberg ESG", "MSCI ESG", "Refinitiv", "Stata"]
+  },
+  fintech: {
+    name: "金融科技與市場結構",
+    emoji: "⚡",
+    desc: "你喜歡思考「未來會變成什麼樣」，對新事物接受度高，樂於研究正在改變遊戲規則的技術。你適合探索金融體系的結構性變革，從加密貨幣到監理科技都是你的舞台。",
+    topics: ["加密貨幣波動性與避險效果", "DeFi 流動性池風險分析", "CBDC 對貨幣政策傳導的影響", "高頻交易的市場品質效果", "P2P 借貸平台違約預測"],
+    careers: [
+      { icon: "⚡", title: "Fintech 產品經理 / 策略", where: "金融科技新創、數位銀行" },
+      { icon: "🔗", title: "區塊鏈 / Web3 研究員", where: "交易所研究部、加密基金" },
+      { icon: "🏛️", title: "監理科技 RegTech 分析", where: "金管會、合規科技公司" },
+      { icon: "💻", title: "支付 / 數位金融策略", where: "電支業者、銀行數位部門" }
+    ],
+    tools: ["Python", "鏈上數據 (Dune)", "CoinGecko API", "學術文獻", "R"]
+  }
+};
+
+const questions = [
+  {
+    text: "朋友傳了一則「某公司股價一天暴跌 30%」的新聞給你，你第一反應是？",
+    options: [
+      { icon: "📉", text: "去拉歷史數據，看這種暴跌之後通常多久會反彈", scores: { quant: 3, ml: 1 } },
+      { icon: "🧐", text: "好奇散戶是不是又恐慌性拋售了", scores: { behavioral: 3 } },
+      { icon: "🏢", text: "去查這家公司到底出了什麼事，是不是財報有鬼", scores: { corp: 3 } },
+      { icon: "💬", text: "想看看社群媒體上的輿論風向", scores: { ml: 2, fintech: 2 } }
+    ]
+  },
+  {
+    text: "你在咖啡廳聽到隔壁桌說「反正跟著大家買就對了」，你心裡想的是？",
+    options: [
+      { icon: "🤔", text: "從眾效應真有趣，不知道有沒有台股的實證數據", scores: { behavioral: 3, esg: 1 } },
+      { icon: "📊", text: "如果能量化「大家在買什麼」這個訊號，應該能做策略", scores: { ml: 3, quant: 1 } },
+      { icon: "😅", text: "散戶都在追代表籌碼面很糟，這家公司基本面要小心", scores: { corp: 2, quant: 2 } },
+      { icon: "📱", text: "社群平台對投資決策的影響力真的越來越大了", scores: { fintech: 3 } }
+    ]
+  },
+  {
+    text: "如果你有一整天可以自由學任何東西，你最想花時間在？",
+    options: [
+      { icon: "🧮", text: "搞懂一個漂亮的數學模型，像隨機微積分", scores: { quant: 3 } },
+      { icon: "🐍", text: "學一個新的 AI 框架，馬上找資料來跑跑看", scores: { ml: 3 } },
+      { icon: "📖", text: "把某個主題的經典論文從頭讀到尾，理出脈絡", scores: { behavioral: 2, corp: 2 } },
+      { icon: "🌿", text: "深入研究一個你關心的社會議題，看跟金融怎麼連結", scores: { esg: 3, fintech: 1 } }
+    ]
+  },
+  {
+    text: "做報告時發現結論跟你原本的假設完全相反，你的反應是？",
+    options: [
+      { icon: "🔄", text: "先檢查模型設定和資料處理，確認不是程式寫錯", scores: { quant: 2, ml: 2 } },
+      { icon: "💡", text: "反而覺得更有趣了，開始想為什麼會這樣", scores: { behavioral: 3, esg: 1 } },
+      { icon: "📚", text: "回去翻文獻，看有沒有其他人也得到類似的結果", scores: { corp: 2, behavioral: 2 } },
+      { icon: "🛠️", text: "換不同的變數或方法重跑，看結果穩不穩定", scores: { ml: 2, quant: 2 } }
+    ]
+  },
+  {
+    text: "哪句話最接近你心中「好研究」的定義？",
+    options: [
+      { icon: "🎯", text: "模型要漂亮，邏輯推導滴水不漏", scores: { quant: 3 } },
+      { icon: "🔬", text: "能揭示一個別人沒發現或忽略的現象", scores: { behavioral: 3, esg: 1 } },
+      { icon: "⚙️", text: "方法要新，最好用上別人還沒試過的技術", scores: { ml: 3, fintech: 1 } },
+      { icon: "🌍", text: "結論要有實際意義，能影響真實的決策或政策", scores: { esg: 2, corp: 2 } }
+    ]
+  },
+  {
+    text: "跟朋友去吃飯要分帳，你通常怎麼處理？",
+    options: [
+      { icon: "🧮", text: "精算到個位數，每個人吃了什麼都算清楚", scores: { quant: 3 } },
+      { icon: "📱", text: "用 app 掃描明細直接拆，科技解決一切", scores: { ml: 2, fintech: 2 } },
+      { icon: "🤷", text: "先觀察一下大家的態度，再決定怎麼分比較不尷尬", scores: { behavioral: 3 } },
+      { icon: "💰", text: "差不多就好，大方向對就行了", scores: { corp: 2, esg: 2 } }
+    ]
+  },
+  {
+    text: "如果讓你當一天金管會主委，你最想推動什麼？",
+    options: [
+      { icon: "📋", text: "強化上市公司治理規範，嚴抓大股東掏空", scores: { corp: 3 } },
+      { icon: "🌱", text: "要求所有基金揭露 ESG 投資比例和碳排數據", scores: { esg: 3 } },
+      { icon: "🤖", text: "建立 AI 即時監控系統偵測異常交易", scores: { ml: 2, quant: 2 } },
+      { icon: "⚡", text: "大幅開放金融科技業者進入市場，促進競爭創新", scores: { fintech: 3 } }
+    ]
+  },
+  {
+    text: "你打開 Netflix，最可能選哪種類型？",
+    options: [
+      { icon: "🧩", text: "燒腦推理片，越複雜越過癮", scores: { quant: 2, ml: 2 } },
+      { icon: "🎭", text: "人性劇情片，喜歡分析角色的動機和心理", scores: { behavioral: 3 } },
+      { icon: "🌍", text: "紀錄片，特別是社會議題或環境相關的", scores: { esg: 3, corp: 1 } },
+      { icon: "🚀", text: "科幻片，喜歡想像未來世界的可能性", scores: { fintech: 3 } }
+    ]
+  },
+  {
+    text: "你覺得十年後金融業最大的改變會是什麼？",
+    options: [
+      { icon: "🤖", text: "AI 會取代大部分的分析和交易決策", scores: { ml: 3, quant: 1 } },
+      { icon: "🌿", text: "不符合永續標準的企業根本拿不到融資", scores: { esg: 3 } },
+      { icon: "🔗", text: "去中心化金融會顛覆傳統銀行的商業模式", scores: { fintech: 3 } },
+      { icon: "🧠", text: "投資人還是會犯一樣的錯，人性不會變", scores: { behavioral: 3 } }
+    ]
+  },
+  {
+    text: "最後，選一句你最有共鳴的話：",
+    options: [
+      { icon: "📐", text: "「如果不能量化它，就不能管理它。」", scores: { quant: 3, ml: 1 } },
+      { icon: "👁️", text: "「市場短期是投票機，長期是體重計。」", scores: { behavioral: 2, corp: 2 } },
+      { icon: "🔮", text: "「預測未來最好的方式就是創造它。」", scores: { fintech: 3, ml: 1 } },
+      { icon: "🌏", text: "「我們不是從祖先繼承地球，而是向子孫借來的。」", scores: { esg: 3 } }
+    ]
+  }
+];
+
+let currentQ = 0;
+let scores = { quant: 0, ml: 0, behavioral: 0, corp: 0, esg: 0, fintech: 0 };
+
+function startQuiz() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  document.getElementById('quiz').classList.add('fade-in');
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('counter').textContent = `QUESTION ${currentQ + 1} / ${questions.length}`;
+  document.getElementById('progressFill').style.width = `${(currentQ / questions.length) * 100}%`;
+  document.getElementById('questionText').textContent = q.text;
+
+  const optionsEl = document.getElementById('options');
+  optionsEl.innerHTML = '';
+
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-icon">${opt.icon}</span><span>${opt.text}</span>`;
+    btn.onclick = () => selectOption(idx);
+    optionsEl.appendChild(btn);
+  });
+
+  const container = document.getElementById('quiz');
+  container.classList.remove('fade-in');
+  void container.offsetWidth;
+  container.classList.add('fade-in');
+}
+
+function selectOption(idx) {
+  const q = questions[currentQ];
+  const chosen = q.options[idx];
+
+  for (const [cat, val] of Object.entries(chosen.scores)) {
+    scores[cat] += val;
+  }
+
+  const btns = document.querySelectorAll('.option-btn');
+  btns[idx].classList.add('selected');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+
+  setTimeout(() => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      showQuestion();
+    } else {
+      document.getElementById('progressFill').style.width = '100%';
+      setTimeout(showResult, 400);
+    }
+  }, 350);
+}
+
+function showResult() {
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+
+  const sorted = Object.entries(scores)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3);
+
+  const maxScore = sorted[0][1];
+  const topCat = categories[sorted[0][0]];
+
+  document.getElementById('resultEmoji').textContent = topCat.emoji;
+  document.getElementById('resultTitle').textContent = `你最適合：${topCat.name}`;
+
+  const cardsEl = document.getElementById('resultCards');
+  cardsEl.innerHTML = '';
+
+  const rankLabels = ['最適合', '第二推薦', '第三推薦'];
+
+  sorted.forEach(([key, score], i) => {
+    const cat = categories[key];
+    const pct = Math.max(Math.round((score / maxScore) * 100), 15);
+
+    const careersHTML = cat.careers.map(c => `
+      <div class="career-item">
+        <span class="career-icon">${c.icon}</span>
+        <div class="career-info">
+          <span class="career-title">${c.title}</span>
+          <span class="career-where">${c.where}</span>
+        </div>
+      </div>
+    `).join('');
+
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    card.innerHTML = `
+      <span class="rank">${rankLabels[i]}</span>
+      <h3>${cat.emoji} ${cat.name}</h3>
+      <div class="desc">${cat.desc}</div>
+
+      <div class="card-section">
+        <div class="card-section-title">📝 推薦論文題目</div>
+        <div class="topics">
+          ${cat.topics.map(t => `<span class="topic-tag">${t}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-section-title">💼 對接職涯方向</div>
+        <div class="career-list">${careersHTML}</div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-section-title">🛠️ 常用工具與資料</div>
+        <div class="tools-row">
+          ${cat.tools.map(t => `<span class="tool-chip">${t}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="score-bar-container">
+        <div class="score-bar-bg">
+          <div class="score-bar-fill" style="width: 0%"></div>
+        </div>
+        <div class="score-label">
+          <span>匹配度</span>
+          <span>${pct}%</span>
+        </div>
+      </div>
+    `;
+    cardsEl.appendChild(card);
+
+    setTimeout(() => {
+      card.querySelector('.score-bar-fill').style.width = `${pct}%`;
+    }, 300 + i * 200);
+  });
+}
+
+function restart() {
+  currentQ = 0;
+  scores = { quant: 0, ml: 0, behavioral: 0, corp: 0, esg: 0, fintech: 0 };
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('intro').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
