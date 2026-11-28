@@ -193,7 +193,7 @@ body::before {
   line-height: 1.5;
 }
 
-.option-btn:hover {
+.option-btn:enabled:hover {
   background: var(--card-hover);
   border-color: var(--gold);
   transform: translateX(4px);
@@ -730,7 +730,7 @@ function selectOption(idx) {
 
   const btns = document.querySelectorAll('.option-btn');
   btns[idx].classList.add('selected');
-  btns.forEach(b => b.style.pointerEvents = 'none');
+  btns.forEach(button => { button.disabled = true; });
 
   setTimeout(() => {
     currentQ++;
@@ -764,7 +764,7 @@ function showResult() {
 
   sorted.forEach(([key, score], i) => {
     const cat = categories[key];
-    const pct = Math.max(Math.round((score / maxScore) * 100), 15);
+    const pct = Math.round((score / maxScore) * 100);
 
     const careersHTML = cat.careers.map(c => `
       <div class="career-item">
@@ -807,7 +807,7 @@ function showResult() {
           <div class="score-bar-fill" style="width: 0%"></div>
         </div>
         <div class="score-label">
-          <span>匹配度</span>
+          <span>相對分數</span>
           <span>${pct}%</span>
         </div>
       </div>

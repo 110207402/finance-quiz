@@ -1,29 +1,17 @@
-# 🎓 財金碩士論文方向測驗
+# Finance Thesis Topic Explorer · 財金碩士論文方向測驗
 
-透過 10 道情境式問題，分析你的思維模式與研究性格，推薦最適合的碩士論文研究方向。
+A ten-question, Traditional Chinese guide for students choosing a finance master's thesis topic. Start with a familiar scenario: when a stock falls 30%, do you look for similar crashes, ask what investors were thinking, or look into the company? Each answer points toward a different kind of research question.
 
-## 測驗內容
+[**Try the live quiz · 開始測驗**](https://110207402.github.io/finance-quiz/)
 
-- **10 道情境題**：從日常反應推測研究偏好，不直接問專業問題
-- **6 大研究方向**：量化金融、AI×金融、行為財務學、公司金融、ESG 永續金融、金融科技
-- **深度結果分析**：每個方向附有推薦論文題目、對接職涯路徑、常用工具與資料庫
+## What you get
 
-## 部署方式
+The quiz ranks six directions and shows the top three: quantitative finance and risk management, AI in finance, behavioral finance, corporate finance, sustainable finance, and fintech. Each result suggests thesis topics, tools or data sources, and careers that use them. For instance, the quantitative finance result includes estimating VaR and CVaR, backtesting factor strategies, and modeling the yield curve.
 
-這是一個純靜態 HTML 網頁，不需要任何後端伺服器。
+測驗從十個日常情境出發，帶你探索六種財金研究方向。結果列出前三個方向各自可研究的題目、常用工具和相關職涯，適合帶著想法去跟指導老師聊。
 
-### GitHub Pages
+## How it works
 
-1. Fork 或 clone 這個 repo
-2. 到 **Settings → Pages → Source** 選擇 `main` branch
-3. 等待幾分鐘，即可透過 `https://<你的帳號>.github.io/finance-quiz/` 存取
+Each answer adds points to one or more research areas using weights visible in [the source](index.html). The first-ranked direction sets the score bar at 100%. The other bars show each direction’s points relative to that score. Use the ranking to discover topics worth reading about.
 
-### 本地預覽
-
-直接用瀏覽器打開 `index.html` 即可。
-
-## 技術
-
-- 純 HTML / CSS / JavaScript，無任何外部框架依賴
-- 響應式設計，支援手機與桌面瀏覽
-- 字型：Google Fonts（Noto Sans TC + Playfair Display）
+Open `index.html` in a browser to run the quiz locally. The questions, scoring, and results are plain HTML, CSS, and JavaScript in that one file. Scoring runs in the browser and answers disappear when the page is reloaded.
